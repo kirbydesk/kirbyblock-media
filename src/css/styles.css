@@ -62,8 +62,9 @@ section[data-block="media"] {
 		columns: var(--pwmedia-perrow);
 		column-gap: var(--pwmedia-gallery-gap, 0.5rem);
 
+		/* (the gap as padding: a margin would move to the next column's top) */
 		[data-gallery-item] {
-			margin-bottom: var(--pwmedia-gallery-gap, 0.5rem);
+			padding-bottom: var(--pwmedia-gallery-gap, 0.5rem);
 			break-inside: avoid;
 		}
 	}
