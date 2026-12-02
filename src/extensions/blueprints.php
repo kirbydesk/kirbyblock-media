@@ -1,4 +1,22 @@
-<?php return [
+<?php
+
+// the media types: all, or those the Project Wizard allows
+$mediaTypes = fn ($allowed) => array_values(array_filter(
+	array_map(fn ($type) => ['value' => $type, 'text' => ['*' => 'pw.option.' . $type], 'icon' => ['image' => 'image', 'slideshow' => 'images', 'video' => 'video', 'gallery' => 'grid'][$type]], ['image', 'slideshow', 'video', 'gallery']),
+	fn ($option) => !is_array($allowed) || $allowed === [] || in_array($option['value'], $allowed, true)
+));
+
+// the gallery's images per row at a screen size (start value: Project Wizard)
+$perRow = fn (string $bp, $default) => [
+	'label'    => 'kirbyblock-media.perrow',
+	'type'     => 'toggles',
+	'required' => true,
+	'default'  => (string) $default,
+	'options'  => array_map(fn ($n) => ['value' => (string) $n, 'text' => (string) $n], [1, 2, 3, 4, 5]),
+	'when'     => ['mediaType' => 'gallery'],
+];
+
+return [
 	'blocks/pwmedia' => pwBlueprint::main('pwmedia', fn($cfg) => [
 		'name' => 'kirbyblock-media.name',
 		'icon' => 'images',
@@ -11,15 +29,21 @@
 					'default'       => $cfg['fields']['align-media'],
 					'alignOptions'  => $cfg['field-options']['media']['align'] ?? null,
 					'alwaysVisible' => true,
+					// (the gallery: as wide as the block)
+					'unless'        => ['mediaType' => 'gallery'],
 				],
 				// start values from the Project Wizard (settings.json content.media)
+				// (the gallery: this block only, not the multicolumn's media; the
+				// types as the Project Wizard allows them)
 				'mediaType' => [
 					'extends' => 'pagewizard/fields/media-type',
 					'default' => $cfg['fields']['type-media'] ?? 'image',
+					'options' => $mediaTypes($cfg['field-options']['media']['type'] ?? null),
 				],
 				'mediaSize' => [
 					'extends' => 'pagewizard/fields/media-size',
 					'default' => $cfg['fields']['size-media'] ?? 'small',
+					'unless'  => ['mediaType' => 'gallery'],
 				],
 				'mediaRadius' => array_filter([
 					'extends' => 'pagewizard/fields/media-radius',
@@ -75,6 +99,54 @@
 					'uploads' => 'pwVideo',
 					'query'   => 'page.files.template("pwVideo")',
 					'when'    => ['mediaType' => 'video', 'videoSource' => 'internal']
+				],
+				// the gallery: its display, format (not the masonry: each image
+				// its own), the first ones shown, images per row per screen size
+				// (not the masonry), then the images
+				'galleryDisplay' => [
+					'label'    => 'kirbyblock-media.display',
+					'type'     => 'toggles',
+					'default'  => $cfg['fields']['display-gallery'] ?? 'grid',
+					'required' => true,
+					'options'  => array_map(fn ($display) => ['value' => $display, 'text' => ['*' => 'kirbyblock-media.display.' . $display]], ['grid', 'masonry', 'featured']),
+					'when'     => ['mediaType' => 'gallery'],
+				],
+				'galleryRatio' => [
+					'label'    => 'kirbyblock-media.ratio',
+					'type'     => 'toggles',
+					'default'  => $cfg['fields']['ratio-gallery'] ?? '3/2',
+					'required' => true,
+					'width'    => '1/2',
+					'options'  => array_map(fn ($ratio) => ['value' => $ratio, 'text' => str_replace('/', ':', $ratio)], ['3/2', '4/3', '1/1', '3/4', '16/9']),
+					'when'     => ['mediaType' => 'gallery'],
+					'unless'   => ['galleryDisplay' => 'masonry'],
+				],
+				'galleryVisible' => [
+					'label' => 'kirbyblock-media.visible',
+					'help'  => 'kirbyblock-media.visible.help',
+					'type'  => 'number',
+					'min'   => 1,
+					'step'  => 1,
+					'width' => '1/2',
+					'when'  => ['mediaType' => 'gallery'],
+				],
+				'headlinePerRow' => [
+					'type'   => 'pwbreakpoints',
+					'label'  => 'kirbyblock-media.perrow',
+					'group'  => 'columns',
+					'when'   => ['mediaType' => 'gallery'],
+					'unless' => ['galleryDisplay' => 'masonry'],
+				],
+				'columnsSm' => $perRow('sm', $cfg['fields']['perrow-sm-gallery'] ?? '2'),
+				'columnsMd' => $perRow('md', $cfg['fields']['perrow-md-gallery'] ?? '2'),
+				'columnsLg' => $perRow('lg', $cfg['fields']['perrow-lg-gallery'] ?? '3'),
+				'columnsXl' => $perRow('xl', $cfg['fields']['perrow-xl-gallery'] ?? '4'),
+				'gallery' => [
+					'extends' => 'pagewizard/fields/images',
+					'label'   => 'kirbyblock-media.images',
+					'uploads' => 'pwImage',
+					'query'   => 'page.images.template("pwImage")',
+					'when'    => ['mediaType' => 'gallery']
 				],
 			]
 		),

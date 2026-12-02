@@ -26,8 +26,12 @@ if (!empty($settings['editor'])):
 	snippet('editor', ['content' => $block]);
 endif;
 
-// Media
-snippet('media', ['content' => $block]);
+// Media (the gallery: this block's own)
+if ($block->mediatype()->value() === 'gallery'):
+	snippet('blocks/pwmedia-gallery', ['content' => $block]);
+else:
+	snippet('media', ['content' => $block]);
+endif;
 
 // Close
 echo pwSnippet::gridClose();
