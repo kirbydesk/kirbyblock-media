@@ -62,10 +62,13 @@ section[data-block="media"] {
 		columns: var(--pwmedia-perrow);
 		column-gap: var(--pwmedia-gallery-gap, 0.5rem);
 
-		/* (the gap as padding: a margin would move to the next column's top) */
+		/* (the gap as padding: a margin would move to the next column's top;
+		   a layer of its own: Safari misses clicks on rounded images – clip-path
+		   – beyond the first column) */
 		[data-gallery-item] {
 			padding-bottom: var(--pwmedia-gallery-gap, 0.5rem);
 			break-inside: avoid;
+			transform: translateZ(0);
 		}
 	}
 
