@@ -45,18 +45,23 @@ return [
 					'default' => $cfg['fields']['size-media'] ?? 'small',
 					'unless'  => ['mediaType' => 'gallery'],
 				],
+				// the gallery's enlarging (none, all, or as set on each image): where
+				// the size is for the other types, beside the corners' style
+				'galleryZoom' => [
+					'label'    => 'kirbyblock-media.zoom',
+					'help'     => 'kirbyblock-media.zoom.help',
+					'type'     => 'toggles',
+					'default'  => $cfg['fields']['zoom-gallery'] ?? 'none',
+					'required' => true,
+					'width'    => '1/2',
+					'options'  => array_map(fn ($zoom) => ['value' => $zoom, 'text' => ['*' => 'kirbyblock-media.zoom.' . $zoom]], ['none', 'all', 'image']),
+					'when'     => ['mediaType' => 'gallery'],
+				],
 				'mediaRadius' => array_filter([
 					'extends' => 'pagewizard/fields/media-radius',
 					// "none": no corner style chosen
 					'default' => ($cfg['fields']['radius-media'] ?? 'none') === 'none' ? null : $cfg['fields']['radius-media'],
 				], fn($v) => $v !== null),
-				// (the gallery has no size: an empty half beside the corners'
-				// style, so the four corners stay in one row)
-				'galleryRadiusGap' => [
-					'type'  => 'gap',
-					'width' => '1/2',
-					'when'  => ['mediaType' => 'gallery'],
-				],
 				'radiusTopLeft' => [
 					'extends' => 'pagewizard/fields/toggle',
 					'default' => $cfg['fields']['radius-top-left-media'] ?? false,
@@ -136,17 +141,6 @@ return [
 					'step'  => 1,
 					'width' => '1/2',
 					'when'  => ['mediaType' => 'gallery'],
-				],
-				// enlarging: none, all, or as set on each image
-				'galleryZoom' => [
-					'label'    => 'kirbyblock-media.zoom',
-					'help'     => 'kirbyblock-media.zoom.help',
-					'type'     => 'toggles',
-					'default'  => $cfg['fields']['zoom-gallery'] ?? 'none',
-					'required' => true,
-					'width'    => '1/2',
-					'options'  => array_map(fn ($zoom) => ['value' => $zoom, 'text' => ['*' => 'kirbyblock-media.zoom.' . $zoom]], ['none', 'all', 'image']),
-					'when'     => ['mediaType' => 'gallery'],
 				],
 				'headlinePerRow' => [
 					'type'   => 'pwbreakpoints',
