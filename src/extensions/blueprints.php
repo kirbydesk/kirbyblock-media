@@ -136,9 +136,12 @@ return [
 				// all images or the first ones only (the others behind "Show
 				// all"), then how many
 				'galleryLimit' => [
-					'label'   => 'kirbyblock-media.limit',
-					'type'    => 'toggles',
-					'default' => 'all',
+					'label'    => 'kirbyblock-media.limit',
+					'type'     => 'toggles',
+					'default'  => 'all',
+					'required' => true,
+					// (a choice stays chosen: no click to empty it)
+					'reset'    => false,
 					'options' => [
 						['value' => 'all',   'text' => ['*' => 'kirbyblock-media.limit.all']],
 						['value' => 'limit', 'text' => ['*' => 'kirbyblock-media.limit.limit']],
