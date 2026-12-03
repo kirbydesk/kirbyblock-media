@@ -50,6 +50,13 @@ return [
 					// "none": no corner style chosen
 					'default' => ($cfg['fields']['radius-media'] ?? 'none') === 'none' ? null : $cfg['fields']['radius-media'],
 				], fn($v) => $v !== null),
+				// (the gallery has no size: an empty half beside the corners'
+				// style, so the four corners stay in one row)
+				'galleryRadiusGap' => [
+					'type'  => 'gap',
+					'width' => '1/2',
+					'when'  => ['mediaType' => 'gallery'],
+				],
 				'radiusTopLeft' => [
 					'extends' => 'pagewizard/fields/toggle',
 					'default' => $cfg['fields']['radius-top-left-media'] ?? false,
