@@ -26,13 +26,20 @@ if (!empty($settings['editor'])):
 	snippet('editor', ['content' => $block]);
 endif;
 
+// to the edges: the medium after the grid, over the block's whole width
+$edge = $block->mediawidth()->value() === 'edge';
+if ($edge):
+	echo pwSnippet::gridClose();
+	echo '<div data-edge>';
+endif;
+
 // Media (the gallery: this block's own)
 if ($block->mediatype()->value() === 'gallery'):
 	snippet('blocks/pwmedia-gallery', ['content' => $block]);
 else:
-	snippet('media', ['content' => $block]);
+	snippet('media', ['content' => $block, 'edge' => $edge]);
 endif;
 
 // Close
-echo pwSnippet::gridClose();
+echo $edge ? '</div>' : pwSnippet::gridClose();
 echo pwSnippet::sectionClose();

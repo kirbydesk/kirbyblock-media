@@ -44,4 +44,8 @@
 	'prw.property.perrow-lg' => 'Images per row (LG)',
 	'prw.property.perrow-xl' => 'Images per row (XL)',
 	'prw.valuegroup.gallery' => 'Gallery',
+	'kirbyblock-media.width' => 'Width',
+	'kirbyblock-media.width.grid' => 'In the grid',
+	'kirbyblock-media.width.edge' => 'To the edges',
+	'prw.property.width' => 'Width',
 );

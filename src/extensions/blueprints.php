@@ -41,7 +41,7 @@ return [
 					'alignOptions'  => $cfg['field-options']['media']['align'] ?? null,
 					'alwaysVisible' => true,
 					// (the gallery: as wide as the block)
-					'unless'        => ['mediaType' => 'gallery'],
+					'unless'        => ['mediaType' => 'gallery', 'mediaWidth' => 'edge'],
 				],
 				// start values from the Project Wizard (settings.json content.media)
 				// (the gallery: this block only, not the multicolumn's media; the
@@ -50,20 +50,38 @@ return [
 					'extends' => 'pagewizard/fields/media-type',
 					'default' => $cfg['fields']['type-media'] ?? 'image',
 					'options' => $mediaTypes($cfg['field-options']['media']['type'] ?? null),
+					'width'   => '2/3',
+				],
+				// in the grid, or out of it to the block's edges (as wide as
+				// the content or – block size full screen – the screen); the
+				// intro stays in the grid
+				'mediaWidth' => [
+					'label'    => 'kirbyblock-media.width',
+					'type'     => 'pwchoice',
+					'default'  => $cfg['fields']['width-media'] ?? 'grid',
+					'required' => true,
+					// (a choice stays chosen: no click to empty it)
+					'reset'    => false,
+					'width'    => '1/3',
+					'options' => [
+						['value' => 'grid', 'text' => ['*' => 'kirbyblock-media.width.grid']],
+						['value' => 'edge', 'text' => ['*' => 'kirbyblock-media.width.edge']],
+					],
 				],
 				'mediaSize' => [
 					'extends' => 'pagewizard/fields/media-size',
 					'default' => $cfg['fields']['size-media'] ?? 'small',
-					'unless'  => ['mediaType' => 'gallery'],
+					'unless'  => ['mediaType' => 'gallery', 'mediaWidth' => 'edge'],
 				],
 				// the gallery's enlarging (none, all, or as set on each image): where
 				// the size is for the other types, beside the corners' style
 				'galleryZoom' => [
 					'label'    => 'kirbyblock-media.zoom',
 					'help'     => 'kirbyblock-media.zoom.help',
-					'type'     => 'toggles',
+					'type'     => 'pwchoice',
 					'default'  => $cfg['fields']['zoom-gallery'] ?? 'none',
-					// (not required: older galleries have none – the start value counts)
+					'required' => true,
+					'reset'    => false,
 					'width'    => '1/2',
 					'options'  => array_map(fn ($zoom) => ['value' => $zoom, 'text' => ['*' => 'kirbyblock-media.zoom.' . $zoom]], ['none', 'all', 'image']),
 					'when'     => ['mediaType' => 'gallery'],
@@ -148,7 +166,7 @@ return [
 				// all"), then how many
 				'galleryLimit' => [
 					'label'    => 'kirbyblock-media.limit',
-					'type'     => 'toggles',
+					'type'     => 'pwchoice',
 					'default'  => 'all',
 					'required' => true,
 					// (a choice stays chosen: no click to empty it)

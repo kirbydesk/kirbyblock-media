@@ -121,3 +121,9 @@ section[data-block="media"] {
 	section[data-block="media"] [data-field="gallery"][data-fx-dim] [data-gallery-item] { transition: opacity 0.3s ease, filter 0.3s ease; }
 	section[data-block="media"] [data-field="gallery"][data-fx-dim]:hover [data-gallery-item]:not(:hover) { opacity: 0.45; filter: saturate(0.6); }
 }
+
+/* -------------- To the edges --------------*/
+/* (the gap to the intro above it: as in the grid) */
+section[data-block="media"] > [data-layout="grid"]:has([data-field]) + [data-edge] {
+	padding-top: var(--pwmedia-item-text-gap);
+}

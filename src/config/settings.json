@@ -201,6 +201,13 @@
 					],
 					"default": "image"
 				},
+				"width": {
+					"options": [
+						"grid",
+						"edge"
+					],
+					"default": "grid"
+				},
 				"size": {
 					"options": [
 						"xsmall",

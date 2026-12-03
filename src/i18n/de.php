@@ -44,4 +44,8 @@
 	'prw.property.perrow-lg' => 'Bilder pro Reihe (LG)',
 	'prw.property.perrow-xl' => 'Bilder pro Reihe (XL)',
 	'prw.valuegroup.gallery' => 'Galerie',
+	'kirbyblock-media.width' => 'Breite',
+	'kirbyblock-media.width.grid' => 'Im Raster',
+	'kirbyblock-media.width.edge' => 'Bis zum Rand',
+	'prw.property.width' => 'Breite',
 );
