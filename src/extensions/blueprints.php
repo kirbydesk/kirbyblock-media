@@ -16,6 +16,17 @@ $perRow = fn (string $bp, $default) => [
 	'when'     => ['mediaType' => 'gallery'],
 ];
 
+// an effect's choice (tab "Effects"): its options, start value from the
+// Project Wizard (Media › Start values › Effects), never required (older
+// blocks have none: no effect)
+$effect = fn (string $name, array $options, $default, array $show = []) => array_merge([
+	'label'   => 'pw.' . $name,
+	'type'    => 'toggles',
+	'default' => $default,
+	'width'   => '1/2',
+	'options' => array_map(fn ($option) => ['value' => $option, 'text' => ['*' => 'pw.' . $name . '.' . $option]], $options),
+], $show);
+
 return [
 	'blocks/pwmedia' => pwBlueprint::main('pwmedia', fn($cfg) => [
 		'name' => 'kirbyblock-media.name',
@@ -177,5 +188,27 @@ return [
 				],
 			]
 		),
+		// the effects: appear for all types; hover, caption and motion for
+		// images (the slideshow: the camera move only); the gallery's order,
+		// the others dimmed, the large one's motion
+		'extraTabs' => [
+			'effects' => [
+				'label'  => 'pw.tab.effects',
+				'fields' => [
+					'headlineEffects'       => ['extends' => 'pagewizard/headlines/effects'],
+					'effectAppear'          => $effect('effect-appear', ['none', 'fade', 'focus', 'reveal'], $cfg['defaults']['effect-appear'] ?? 'none'),
+					'effectHover'           => $effect('effect-hover', ['none', 'zoom', 'gray', 'tilt'], $cfg['defaults']['effect-hover'] ?? 'none', ['unless' => ['mediaType' => ['slideshow', 'video']]]),
+					'effectCaption'         => $effect('effect-caption', ['off', 'on'], $cfg['defaults']['effect-caption'] ?? 'off', ['unless' => ['mediaType' => ['slideshow', 'video']]]),
+					'effectLightbox'        => $effect('effect-lightbox', ['fade', 'grow'], $cfg['defaults']['effect-lightbox'] ?? 'fade', ['unless' => ['mediaType' => ['slideshow', 'video']]]),
+					'effectMotion'          => $effect('effect-motion', ['none', 'kenburns', 'parallax'], $cfg['defaults']['effect-motion'] ?? 'none', ['when' => ['mediaType' => 'image']]),
+					'effectMotionSlideshow' => $effect('effect-motion', ['none', 'kenburns'], ($cfg['defaults']['effect-motion'] ?? 'none') === 'kenburns' ? 'kenburns' : 'none', ['when' => ['mediaType' => 'slideshow']]),
+					'effectOrder'           => $effect('effect-order', ['sequence', 'wave'], $cfg['defaults']['effect-order'] ?? 'sequence', ['when' => ['mediaType' => 'gallery']]),
+					'effectDim'             => $effect('effect-dim', ['off', 'on'], $cfg['defaults']['effect-dim'] ?? 'off', ['when' => ['mediaType' => 'gallery']]),
+					'effectSlide'           => $effect('effect-slide', ['fade', 'swipe'], $cfg['defaults']['effect-slide'] ?? 'fade', ['when' => ['mediaType' => 'gallery']]),
+					'effectThumbs'          => $effect('effect-thumbs', ['off', 'on'], $cfg['defaults']['effect-thumbs'] ?? 'off', ['when' => ['mediaType' => 'gallery']]),
+					'effectMotionGallery'   => $effect('effect-motion-gallery', ['none', 'kenburns', 'parallax'], $cfg['defaults']['effect-motion'] ?? 'none', ['when' => ['mediaType' => 'gallery', 'galleryDisplay' => 'featured']]),
+				],
+			],
+		],
 	]),
 ];

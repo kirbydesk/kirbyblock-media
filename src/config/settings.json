@@ -2,6 +2,7 @@
 	"tabs": {
 		"layout": true,
 		"style": true,
+		"effects": true,
 		"grid": true,
 		"settings": true
 	},
@@ -398,6 +399,94 @@
 			},
 			"margin-bottom": {
 				"default": true
+			}
+		},
+		"effects": {
+			"effect-appear": {
+				"label": "pw.effect-appear",
+				"options": [
+					"none",
+					"fade",
+					"focus",
+					"reveal"
+				],
+				"default": "none",
+				"fixed": true
+			},
+			"effect-hover": {
+				"label": "pw.effect-hover",
+				"options": [
+					"none",
+					"zoom",
+					"gray",
+					"tilt"
+				],
+				"default": "none",
+				"fixed": true
+			},
+			"effect-caption": {
+				"label": "pw.effect-caption",
+				"options": [
+					"off",
+					"on"
+				],
+				"default": "off",
+				"fixed": true
+			},
+			"effect-motion": {
+				"label": "pw.effect-motion",
+				"options": [
+					"none",
+					"kenburns",
+					"parallax"
+				],
+				"default": "none",
+				"fixed": true
+			},
+			"effect-lightbox": {
+				"label": "pw.effect-lightbox",
+				"options": [
+					"fade",
+					"grow"
+				],
+				"default": "fade",
+				"fixed": true
+			},
+			"effect-order": {
+				"label": "pw.effect-order.start",
+				"options": [
+					"sequence",
+					"wave"
+				],
+				"default": "sequence",
+				"fixed": true
+			},
+			"effect-dim": {
+				"label": "pw.effect-dim.start",
+				"options": [
+					"off",
+					"on"
+				],
+				"default": "off",
+				"fixed": true
+			},
+			"effect-slide": {
+				"label": "pw.effect-slide.start",
+				"options": [
+					"fade",
+					"swipe"
+				],
+				"default": "fade",
+				"fixed": true
+			},
+			"effect-thumbs": {
+				"label": "pw.effect-thumbs.start",
+				"options": [
+					"off",
+					"on"
+				],
+				"default": "off",
+				"fixed": true
 			}
 		}
 	}

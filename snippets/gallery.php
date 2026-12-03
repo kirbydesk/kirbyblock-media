@@ -36,18 +36,31 @@ if ($files->count() > 0):
 		'radiusBottomRight' => $content->radiusbottomright()->toBool(),
 	];
 
-	echo '<div data-field="gallery" id="' . $id . '" data-display="' . $display . '" style="' . implode(';', $perRow) . '">' . "\n";
+	// effects (tab "Effects"): each image appears (one after the other or as
+	// a wave), the others dimmed on hover; hover, caption and the large one's
+	// motion on the images themselves
+	$fx       = fn (string $field) => (string) $content->content()->get($field)->value();
+	$fxAppear = in_array($fx('effectappear'), ['fade', 'focus', 'reveal'], true) ? $fx('effectappear') : '';
+	$fxImage  = ['hover' => $fx('effecthover'), 'caption' => $fx('effectcaption'), 'lightbox' => $fx('effectlightbox')];
+
+	echo '<div data-field="gallery" id="' . $id . '" data-display="' . $display . '"'
+		. ($fxAppear !== '' ? ' data-fx-order="' . ($fx('effectorder') === 'wave' ? 'wave' : 'sequence') . '"' : '')
+		. ($fx('effectdim') === 'on' ? ' data-fx-dim' : '')
+		. ($fx('effectslide') === 'swipe' ? ' data-fx-slide' : '')
+		. ($fx('effectthumbs') === 'on' ? ' data-fx-thumbs' : '')
+		. ' style="' . implode(';', $perRow) . '">' . "\n";
 
 	foreach ($files->values() as $n => $file):
 		$large = $display === 'featured' && $n === 0;
-		echo '<div data-gallery-item' . ($large ? ' data-large' : '') . ($hiding && $n >= $visible ? ' data-more hidden' : '') . '>';
+		echo '<div data-gallery-item' . ($large ? ' data-large' : '') . ($hiding && $n >= $visible ? ' data-more hidden' : '') . ($fxAppear !== '' ? ' data-fx-appear="' . $fxAppear . '"' : '') . '>';
 		snippet('image', array_merge([
 			'file'          => new Kirby\Content\Field($file->parent(), 'image', $file->uuid()?->toString() ?? $file->id()),
 			'size'          => 'fullscreen',
 			'alignment'     => 'left',
 			'format'        => $ratio,
 			'lightboxGroup' => $id,
-			'noCaption'     => true,
+			'noCaption'     => $fxImage['caption'] !== 'on',
+			'effects'       => $fxImage + ['motion' => $large ? $fx('effectmotiongallery') : ''],
 			'noZoom'        => $zoom === 'none',
 			'forceZoom'     => $zoom === 'all',
 			'sizes'         => $large ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 1024px) 33vw, 50vw',
@@ -65,7 +78,7 @@ if ($files->count() > 0):
 		static $moreScript = false;
 		if (!$moreScript):
 			$moreScript = true;
-			echo '<script>document.addEventListener("click",function(e){var b=e.target.closest("[data-gallery-more] button");if(!b)return;document.querySelectorAll("#"+b.dataset.for+" [data-more]").forEach(function(i){i.hidden=false});b.closest("[data-gallery-more]").remove()});</script>' . "\n";
+			echo '<script>document.addEventListener("click",function(e){var b=e.target.closest("[data-gallery-more] button");if(!b)return;document.querySelectorAll("#"+b.dataset.for+" [data-more]").forEach(function(i,n){i.hidden=false;if(!i.hasAttribute("data-fx-appear")){i.style.setProperty("--fx-delay",n*70+"ms");i.classList.add("fx-more")}});b.closest("[data-gallery-more]").remove();document.dispatchEvent(new Event("pw:fx-watch"))});</script>' . "\n";
 		endif;
 	endif;
 

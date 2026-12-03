@@ -107,3 +107,17 @@ section[data-block="media"] {
 	&[data-style="variant2"] [data-gallery-more] button { color: var(--pwmedia-gallery-button-variant2, inherit); }
 	&[data-style="variant3"] [data-gallery-more] button { color: var(--pwmedia-gallery-button-variant3, inherit); }
 }
+
+/* -------------- Gallery effects --------------*/
+@media (prefers-reduced-motion: no-preference) {
+	/* the images behind "Show all": one after the other */
+	section[data-block="media"] [data-gallery-item].fx-more {
+		animation: fx-fade 0.55s cubic-bezier(.2, .7, .2, 1) backwards;
+		animation-delay: var(--fx-delay, 0ms);
+	}
+}
+@media (hover: hover) {
+	/* the others dimmed while pointing at one */
+	section[data-block="media"] [data-field="gallery"][data-fx-dim] [data-gallery-item] { transition: opacity 0.3s ease, filter 0.3s ease; }
+	section[data-block="media"] [data-field="gallery"][data-fx-dim]:hover [data-gallery-item]:not(:hover) { opacity: 0.45; filter: saturate(0.6); }
+}
