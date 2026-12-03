@@ -52,7 +52,7 @@ return [
 					'help'     => 'kirbyblock-media.zoom.help',
 					'type'     => 'toggles',
 					'default'  => $cfg['fields']['zoom-gallery'] ?? 'none',
-					'required' => true,
+					// (not required: older galleries have none – the start value counts)
 					'width'    => '1/2',
 					'options'  => array_map(fn ($zoom) => ['value' => $zoom, 'text' => ['*' => 'kirbyblock-media.zoom.' . $zoom]], ['none', 'all', 'image']),
 					'when'     => ['mediaType' => 'gallery'],
@@ -133,14 +133,26 @@ return [
 					'when'     => ['mediaType' => 'gallery'],
 					'unless'   => ['galleryDisplay' => 'masonry'],
 				],
+				// all images or the first ones only (the others behind "Show
+				// all"), then how many
+				'galleryLimit' => [
+					'label'   => 'kirbyblock-media.limit',
+					'type'    => 'toggles',
+					'default' => 'all',
+					'options' => [
+						['value' => 'all',   'text' => ['*' => 'kirbyblock-media.limit.all']],
+						['value' => 'limit', 'text' => ['*' => 'kirbyblock-media.limit.limit']],
+					],
+					'width'   => '1/4',
+					'when'    => ['mediaType' => 'gallery'],
+				],
 				'galleryVisible' => [
 					'label' => 'kirbyblock-media.visible',
-					'help'  => 'kirbyblock-media.visible.help',
 					'type'  => 'number',
 					'min'   => 1,
 					'step'  => 1,
-					'width' => '1/2',
-					'when'  => ['mediaType' => 'gallery'],
+					'width' => '1/4',
+					'when'  => ['mediaType' => 'gallery', 'galleryLimit' => 'limit'],
 				],
 				'headlinePerRow' => [
 					'type'   => 'pwbreakpoints',

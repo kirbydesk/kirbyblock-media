@@ -21,7 +21,10 @@ if ($files->count() > 0):
 	endforeach;
 	// enlarging: none, all, or as set on each image
 	$zoom    = $content->galleryzoom()->or($defaults['zoom-gallery'] ?? 'none')->value();
-	$visible = (int) $content->galleryvisible()->value();
+	// the first ones only: "limit" (as the panel shows it: no choice yet –
+	// all)
+	$limit   = $content->gallerylimit()->value() === 'limit';
+	$visible = $limit ? (int) $content->galleryvisible()->value() : 0;
 	$hiding  = $visible > 0 && $files->count() > $visible;
 	$id      = 'pwmedia-gallery-' . $content->id();
 
