@@ -4,7 +4,7 @@
 // the format (not the masonry: each image its own), the images per row per
 // screen size, the first ones only (the rest behind "Show all"). Each image
 // as anywhere (snippet image: crop, focus, description, the media's
-// corners); enlargeable ones (the image's own setting) share one lightbox,
+// corners); enlargeable ones (all, none or each image's own setting) share one lightbox,
 // their caption there only.
 
 $defaults = pwConfig::load('pwmedia')['defaults'];
@@ -19,6 +19,8 @@ if ($files->count() > 0):
 	foreach (['sm', 'md', 'lg', 'xl'] as $bp):
 		$perRow[] = '--pwmedia-perrow-' . $bp . ':' . max(1, (int) $content->content()->get('columns' . $bp)->or($defaults['perrow-' . $bp . '-gallery'] ?? 3)->value());
 	endforeach;
+	// enlarging: none, all, or as set on each image
+	$zoom    = $content->galleryzoom()->or($defaults['zoom-gallery'] ?? 'none')->value();
 	$visible = (int) $content->galleryvisible()->value();
 	$hiding  = $visible > 0 && $files->count() > $visible;
 	$id      = 'pwmedia-gallery-' . $content->id();
@@ -43,6 +45,8 @@ if ($files->count() > 0):
 			'format'        => $ratio,
 			'lightboxGroup' => $id,
 			'noCaption'     => true,
+			'noZoom'        => $zoom === 'none',
+			'forceZoom'     => $zoom === 'all',
 			'sizes'         => $large ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 1024px) 33vw, 50vw',
 		], $radius));
 		echo '</div>' . "\n";

@@ -253,6 +253,15 @@
 					],
 					"default": "3/2"
 				},
+				"zoom": {
+					"locked": true,
+					"options": [
+						"none",
+						"all",
+						"image"
+					],
+					"default": "none"
+				},
 				"perrow-sm": {
 					"locked": true,
 					"options": [

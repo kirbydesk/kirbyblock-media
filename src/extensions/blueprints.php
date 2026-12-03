@@ -130,6 +130,17 @@ return [
 					'width' => '1/2',
 					'when'  => ['mediaType' => 'gallery'],
 				],
+				// enlarging: none, all, or as set on each image
+				'galleryZoom' => [
+					'label'    => 'kirbyblock-media.zoom',
+					'help'     => 'kirbyblock-media.zoom.help',
+					'type'     => 'toggles',
+					'default'  => $cfg['fields']['zoom-gallery'] ?? 'none',
+					'required' => true,
+					'width'    => '1/2',
+					'options'  => array_map(fn ($zoom) => ['value' => $zoom, 'text' => ['*' => 'kirbyblock-media.zoom.' . $zoom]], ['none', 'all', 'image']),
+					'when'     => ['mediaType' => 'gallery'],
+				],
 				'headlinePerRow' => [
 					'type'   => 'pwbreakpoints',
 					'label'  => 'kirbyblock-media.perrow',
