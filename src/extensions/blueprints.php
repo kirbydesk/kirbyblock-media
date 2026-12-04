@@ -91,25 +91,28 @@ return [
 					// "none": no corner style chosen
 					'default' => ($cfg['fields']['radius-media'] ?? 'none') === 'none' ? null : $cfg['fields']['radius-media'],
 				], fn($v) => $v !== null),
-				'radiusTopLeft' => [
+				// the media's corners (their own names – the block's corners in
+				// the tab "Layout" are radiusTopLeft …; blocks saved before keep
+				// theirs: see PwblocksField and snippets/media.php)
+				'mediaRadiusTopLeft' => [
 					'extends' => 'pagewizard/fields/toggle',
 					'default' => $cfg['fields']['radius-top-left-media'] ?? false,
 					'label'   => 'pw.field.radius-top-left',
 					'when'    => ['mediaRadius' => 'custom']
 				],
-				'radiusTopRight' => [
+				'mediaRadiusTopRight' => [
 					'extends' => 'pagewizard/fields/toggle',
 					'default' => $cfg['fields']['radius-top-right-media'] ?? false,
 					'label'   => 'pw.field.radius-top-right',
 					'when'    => ['mediaRadius' => 'custom']
 				],
-				'radiusBottomLeft' => [
+				'mediaRadiusBottomLeft' => [
 					'extends' => 'pagewizard/fields/toggle',
 					'default' => $cfg['fields']['radius-bottom-left-media'] ?? false,
 					'label'   => 'pw.field.radius-bottom-left',
 					'when'    => ['mediaRadius' => 'custom']
 				],
-				'radiusBottomRight' => [
+				'mediaRadiusBottomRight' => [
 					'extends' => 'pagewizard/fields/toggle',
 					'default' => $cfg['fields']['radius-bottom-right-media'] ?? false,
 					'label'   => 'pw.field.radius-bottom-right',

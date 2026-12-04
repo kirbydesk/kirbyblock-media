@@ -28,12 +28,17 @@ if ($files->count() > 0):
 	$hiding  = $visible > 0 && $files->count() > $visible;
 	$id      = 'pwmedia-gallery-' . $content->id();
 
+	// the media's corners: their own fields, else the block's from before
+	$corner = function (string $name) use ($content): bool {
+		$own = $content->content()->get('mediaradius' . $name);
+		return $own->isNotEmpty() ? $own->toBool() : $content->content()->get('radius' . $name)->toBool();
+	};
 	$radius = [
 		'radius'            => $content->mediaradius()->value(),
-		'radiusTopLeft'     => $content->radiustopleft()->toBool(),
-		'radiusTopRight'    => $content->radiustopright()->toBool(),
-		'radiusBottomLeft'  => $content->radiusbottomleft()->toBool(),
-		'radiusBottomRight' => $content->radiusbottomright()->toBool(),
+		'radiusTopLeft'     => $corner('topleft'),
+		'radiusTopRight'    => $corner('topright'),
+		'radiusBottomLeft'  => $corner('bottomleft'),
+		'radiusBottomRight' => $corner('bottomright'),
 	];
 
 	// effects (tab "Effects"): each image appears (one after the other or as
